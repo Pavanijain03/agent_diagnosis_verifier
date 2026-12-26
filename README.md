@@ -70,6 +70,37 @@ Other findings:
 The thresholds, the dev/test split and the evaluation plan were all written down before any held-out run, and
 the held-out set was evaluated exactly once.
 
+## Demo
+
+A local web demo shows the verifier working on real incidents. It runs on your machine, makes no model calls
+and serves dev cases only.
+
+<!-- Screenshot or video: add an image under docs/img/ and reference it here, e.g. ![OpsPilot demo](docs/img/demo.png) -->
+
+```bash
+PYTHONPATH=extensions/rest_api:src python -m opspilot_api   # then open http://127.0.0.1:8765/
+```
+
+The page is laid out like an on-call observability tool, with seven screens and a two-minute **Guided tour**
+(`http://127.0.0.1:8765/?tour=1`):
+
+| Screen | What you can do |
+|---|---|
+| **Overview** | See the pipeline, the live verifier status and the held-out headline |
+| **Incident** | Explore the service map from the stored call graph, the incident timeline and each service's metrics; blame a service for a fault and let the verifier decide |
+| **Investigate** | Run the agent's read-only tools live, with evidence IDs, or play back a scripted investigation |
+| **Verify** | Check a diagnosis step by step: the claimed metric against its baseline, the cited evidence, each check, the verdict and the retry feedback |
+| **Attack lab** | Try eight one-change attacks on a supported diagnosis (invented evidence, wrong fault type, prompt injection, inflated confidence and more) and see which ones the verifier catches, misses included |
+| **Audit** | Replay any verification from its input and confirm the verdict, every check and the config hash match |
+| **Post-mortem** | Browse every arm's precision with 95% intervals and an interactive risk–coverage chart, read from the committed held-out reports |
+
+For a quick command-line version, `python extensions/rest_api/demo.py` starts the API and verifies three
+diagnoses of one incident: one supported by the evidence, one that blames the wrong service, and one that cites
+evidence that doesn't exist.
+
+The demo needs the package installed and the evidence store built (see [Data and evidence store](#data-and-evidence-store)).
+Details and the HTTP endpoints: [extensions/rest_api/README.md](extensions/rest_api/README.md).
+
 ## Quickstart
 
 ```bash
