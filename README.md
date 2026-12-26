@@ -102,7 +102,7 @@ the models. To run anything on real incidents you first build the evidence store
 | `configs/` | Agent, verifier, eval and ingest settings, frozen before the held-out run (`docs/eval/m2_freeze.json`) |
 | `scripts/` | Command-line drivers: `main_study.py` (evaluation), `replay.py` (audit replay), `run_end_to_end.py` |
 | `tests/` | About 2,200 `pytest` tests (store-backed ones need the local store) |
-| `docs/` | Design docs, decisions, runbooks and the full report ([docs/report/](docs/report/00_index.md)) |
+| `docs/` | Design docs, evaluation method, runbooks and the full report (start at [docs/README.md](docs/README.md)) |
 | `extensions/` | REST API wrapper and a verification-card demo |
 
 ## Data and evidence store
