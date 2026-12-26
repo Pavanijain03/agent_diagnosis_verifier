@@ -1,16 +1,49 @@
-# OpsPilot
+# Agent Diagnosis Verifier (OpsPilot)
 
-A deterministic, agent-agnostic verifier for LLM root-cause diagnoses in microservice incidents.
+[![tests](https://github.com/Pavanijain03/agent_diagnosis_verifier/actions/workflows/tests.yml/badge.svg)](https://github.com/Pavanijain03/agent_diagnosis_verifier/actions/workflows/tests.yml)
+![Python](https://img.shields.io/badge/python-3.11%2B-blue)
+![Storage](https://img.shields.io/badge/storage-DuckDB%20%2B%20Parquet-yellow)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
-**Core question:** at matched coverage, does a deterministic verifier accept fewer wrong or unsupported
-diagnoses than an LLM-judge verifier and a BARO-agreement filter, on held-out RCAEval cases?
+**A deterministic guardrail for LLM agents.** An LLM agent investigates a microservice incident with read-only
+tools and proposes a root cause. OpsPilot checks that diagnosis against the stored logs, metrics and traces,
+using rules instead of another LLM, and returns **Accept**, **Reject** or **Not sure**. Every verdict cites
+evidence IDs and can be replayed exactly from its audit log.
 
-- Full plan: [docs/PROJECT_PLAN.md](docs/PROJECT_PLAN.md)
-- Who does what: [docs/TEAM_PLAN.md](docs/TEAM_PLAN.md)
+**Research question:** at matched coverage, does a deterministic verifier accept fewer wrong or unsupported
+diagnoses than an LLM-as-judge or a BARO-agreement filter, on held-out
+[RCAEval](https://github.com/phamquiluan/RCAEval) incidents?
+
+## How it works
+
+```mermaid
+flowchart LR
+    A[RCAEval RE2 / RE3<br/>raw incidents] --> B[Evidence store<br/>Parquet + DuckDB<br/>evidence IDs, trust tags]
+    B --> C[4 read-only tools<br/>metrics, logs,<br/>trace path, changes]
+    C --> D[LLM agent<br/>local Ollama model]
+    D --> E[Diagnosis JSON<br/>versioned schema]
+    E --> F[Deterministic checks<br/>evidence, onset, order,<br/>path, signature, 2nd source]
+    F --> G{Router}
+    G -->|Accept| H[Audit log<br/>+ exact replay]
+    G -->|Not sure| H
+    G -->|Reject + feedback,<br/>max 2 retries| D
+```
+
+| Check | What it verifies |
+|---|---|
+| 1. Evidence exists | Every evidence ID the diagnosis cites exists in the case, and the cited records agree with each claim |
+| 2. Anomaly onset | The metrics claimed for the root-cause service actually turn anomalous |
+| 3. Temporal order | The root cause's onset comes no later than the symptom service's own onset (plus a 15 s clock-skew margin) |
+| 4. Directed path | A full caller-to-callee path from the root cause to the symptom, with every hop anomalous |
+| 5. Fault signature | The claimed fault type's signature metric moves in the expected direction (`configs/fault_signatures.toml`) |
+| 7. Second source | At least two independent signal families (metrics, spans, logs) support the root cause |
+
+The main configuration runs checks 1, 2, 3 and 5. The full system adds checks 4 and 7.
 
 ## Results
 
-Tested once on the 216 held-out RCAEval cases (gpt-oss-20b agent, Dec 2026). The full report and CSVs are in
+Evaluated once on **216 held-out RCAEval cases** (70 groups, `gpt-oss-20b` agent run locally, December 2026),
+with every parameter frozen beforehand. 95% bootstrap confidence intervals in brackets. Full report and CSVs:
 [docs/eval/results/heldout-20261204/](docs/eval/results/heldout-20261204/main_study_report.md).
 
 | Arm (first diagnosis) | Coverage | Accepted precision [95% CI] |
@@ -19,52 +52,58 @@ Tested once on the 216 held-out RCAEval cases (gpt-oss-20b agent, Dec 2026). The
 | LLM judge (gpt-oss-20b) | 34.7% | 37.3% [27.5, 47.3] |
 | BARO-agreement filter | 1.9% (4 accepts) | 100% [100, 100] |
 | OpsPilot, main arm (checks 1, 2, 3, 5) | 12.0% | 26.9% [10.0, 45.8] |
-| OpsPilot, full system (checks 1–5 and 7, D15) | 4.2% | 33.3% [0.0, 66.7] |
+| OpsPilot, full system (checks 1–5 and 7) | 4.2% | 33.3% [0.0, 66.7] |
 
-- **Success criteria (D16):** both not met. No verifier arm (OpsPilot, judge, BARO filter) reached c\* = 50%,
-  so precision was compared at OpsPilot's 12.0% coverage: OpsPilot minus the judge is −15.9 points [−36.4, +5.2], minus the BARO filter −17.5 [−39.1, +5.0].
-  Both intervals include 0.
-- **Retry loop** (separate analysis): with verifier feedback, OpsPilot accepts 25.5% at 43.6% precision,
-  +16.7 points [+4.1, +30.2] over the first attempt, for 35% more time per case.
-- **Path check (task 3.4, separate finding):** check 4, which is in the full system but not the main arm, passes
-  58.3% [45.6, 70.7] of wrong services that have a directed path.
-- **Hidden fault types (task 4.2, separate finding):** hiding a fault type's signature barely changes accepts
-  (delay 18 → 18, cpu 5 → 6); of the 18 delay accepts with the type hidden, 15 are wrong.
+**The answer to the research question was negative, as measured.** At OpsPilot's 12.0% coverage, OpsPilot's
+precision minus the LLM judge's is −15.9 points [−36.4, +5.2], and minus the BARO filter's is −17.5 points
+[−39.1, +5.0]. Both intervals include 0, so OpsPilot is not shown to be better or worse. No verifier arm reached
+the pre-registered 50% coverage target.
 
-## Layout
+Other findings:
+- **Retry loop:** with verifier feedback, OpsPilot accepts 25.5% of cases at 43.6% precision, +16.7 points
+  [+4.1, +30.2] over the first attempt, for 35% more time per case.
+- **Path check:** check 4 passes 58.3% [45.6, 70.7] of wrong services that have a directed path, so a path alone
+  is weak evidence.
+- **Hidden fault types:** hiding a fault type's signature barely changes accepts (delay 18 → 18, cpu 5 → 6); of
+  the 18 delay accepts with the type hidden, 15 are wrong.
 
-| Path | Owner | Contents |
-|---|---|---|
-| `src/opspilot/ingest/` | Pavani | RCAEval RE2/RE3 ingestion, UTC schema, evidence IDs, trust tags, Parquet + DuckDB store |
-| `src/opspilot/tools/` | Adhi (interface), Pavani (backend) | `query_metrics`, `search_logs`, `get_trace_path`, `get_recent_changes` |
-| `src/opspilot/agent/` | Adhi | Agent loop, model roster, cost log, LLM-judge arm |
-| `src/opspilot/verifier/` | Rohit | Checks 1, 2, 3, 4 (directed path), 5, 7; BARO-agreement filter |
-| `src/opspilot/router/` | Rohit | Accept / Reject / Not sure; retry loop (max 2) |
-| `src/opspilot/audit/` | Rohit | Audit log and replay |
-| `src/opspilot/eval/` | Sonika | Harness, metrics, risk–coverage curves, bootstrap CIs |
-| `schemas/` | Adhi, Rohit | Diagnosis JSON schema, verdict-record schema (versioned) |
-| `configs/` | all | Agent, verifier, eval and ingest settings (frozen at M2, `docs/eval/m2_freeze.json`) |
-| `scripts/` | all | Command-line drivers: `main_study.py` (evaluation), `replay.py` (audit replay) and helpers |
-| `tests/` | all | `pytest` unit and integration tests (about 2,200; store-backed ones need the local store) |
-| `docs/` | all | Plans, decisions, data and verifier docs, runbooks and the report sections |
-| `data/` | — | Local datasets only, not tracked by git |
+The thresholds, the dev/test split and the evaluation plan were all written down before any held-out run, and
+the held-out set was evaluated exactly once.
 
-## Setup
+## Quickstart
 
 ```bash
-git config core.hooksPath .githooks   # strips AI co-author lines from commits
-python -m venv .venv
-source .venv/bin/activate     # Windows: .venv\Scripts\activate
-pip install -e ".[dev]"       # add ,baro (".[dev,baro]") for the BARO filter and BARO arms
+git clone https://github.com/Pavanijain03/agent_diagnosis_verifier.git
+cd agent_diagnosis_verifier
+python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
+pip install -e ".[dev]"                             # add ,baro (".[dev,baro]") for the BARO arms
 pytest -q
 ```
 
-For the exact package versions of a tested Python 3.11 environment (not the held-out run's, which used
-Python 3.15 and the baro extra), install from the lock file instead:
+For the exact package versions of a tested Python 3.11 environment, install from the lock file instead:
 `pip install -r requirements-lock.txt && pip install -e . --no-deps`.
 
-The agent runs local models through [Ollama](https://ollama.com) (`gpt-oss:20b` in the main study), so every
-model call costs $0. See [docs/agent/RUNBOOK.md](docs/agent/RUNBOOK.md) for pulling and pinning the models.
+Models run locally through [Ollama](https://ollama.com) (`gpt-oss:20b` in the main study), so no API key is
+needed and every model call costs $0. See [docs/agent/RUNBOOK.md](docs/agent/RUNBOOK.md) for pulling and pinning
+the models. To run anything on real incidents you first build the evidence store (below).
+
+## Project structure
+
+| Path | Contents |
+|---|---|
+| `src/opspilot/ingest/` | RCAEval RE2/RE3 ingestion, UTC schema, evidence IDs, trust tags, Parquet + DuckDB store |
+| `src/opspilot/tools/` | Read-only tools: `query_metrics`, `search_logs`, `get_trace_path`, `get_recent_changes` |
+| `src/opspilot/agent/` | Agent loop, model roster, cost log, LLM-judge baseline |
+| `src/opspilot/verifier/` | Checks 1, 2, 3, 4, 5, 7; BARO-agreement filter |
+| `src/opspilot/router/` | Accept / Reject / Not sure; retry loop (max 2) |
+| `src/opspilot/audit/` | Audit log and replay |
+| `src/opspilot/eval/` | Evaluation harness, metrics, risk–coverage curves, bootstrap CIs |
+| `schemas/` | Versioned diagnosis and verdict-record JSON schemas |
+| `configs/` | Agent, verifier, eval and ingest settings, frozen before the held-out run (`docs/eval/m2_freeze.json`) |
+| `scripts/` | Command-line drivers: `main_study.py` (evaluation), `replay.py` (audit replay), `run_end_to_end.py` |
+| `tests/` | About 2,200 `pytest` tests (store-backed ones need the local store) |
+| `docs/` | Design docs, decisions, runbooks and the full report ([docs/report/](docs/report/00_index.md)) |
+| `extensions/` | REST API wrapper and a verification-card demo |
 
 ## Data and evidence store
 
@@ -113,7 +152,7 @@ Every table, evidence-ID kind and trust tag is described in [docs/data/STORE_SCH
 | `splits/dev.csv`, `splits/test.csv`, `splits/dev_sweep60.csv` | yes | case IDs only. Groups (dataset × system × root-cause service × fault type) never cross dev and test |
 | `splits/split_manifest.json` | yes | the split seed, the group key, case counts (360 = 144 dev + 216 test), zero group leakage, and the SHA-256 of the sealed test labels |
 | `labels/dev_labels.csv` | yes | dev labels, for tuning on dev |
-| `data/sealed/test_labels.csv` | **never** | held by Sonika only, opened once at Stage 3 (team rule 7.1) |
+| `data/sealed/test_labels.csv` | **never** | held by the evaluation owner only, opened once for the final evaluation |
 
 ### Optional: poisoned-log variant
 
@@ -179,7 +218,7 @@ python scripts/replay.py --audit <verifier root>/audit/<model_key>/<case>/<loop_
 ```
 
 **5. Evaluate a sweep on dev:** accepted precision at matched coverage for every arm, risk–coverage curves
-and bootstrap CIs. The held-out form (`--final-test`) is run once, after M2, by its owner only
+and bootstrap CIs. The held-out form (`--final-test`) is run once, after all parameters are frozen
 ([docs/eval/MAIN_STUDY_RUNBOOK.md](docs/eval/MAIN_STUDY_RUNBOOK.md)).
 
 ```bash
@@ -194,8 +233,8 @@ python scripts/main_study.py --sweep data/runs/<sweep_id> --sweep-verdicts <verd
 - **Environment isolation:** everything installs into a virtual environment from `pyproject.toml`
   (`pip install -e ".[dev]"`); models run locally through Ollama with pinned digests, so no API key is needed.
   Data, sealed labels and run outputs stay outside git (`.gitignore`).
-- **Automation and reproducibility:** each stage is one command (see Usage examples), configs are frozen at
-  M2 with their hashes in `docs/eval/m2_freeze.json`, the store build is deterministic and checked against a
+- **Automation and reproducibility:** each stage is one command (see Usage examples), configs are frozen before the
+  held-out run with their hashes in `docs/eval/m2_freeze.json`, the store build is deterministic and checked against a
   fingerprint (`verify-store`), the bootstrap uses a fixed seed, and every verdict can be rebuilt from its audit
   log with no model call (`scripts/replay.py`).
 - **Error handling:** diagnoses and tool calls are validated against their schemas; a model call that fails is recorded as an
@@ -205,10 +244,18 @@ python scripts/main_study.py --sweep data/runs/<sweep_id> --sweep-verdicts <verd
   evaluation driver refuses to run (exit 2, `REFUSED:`) when a hash, count or layout check fails.
 - **Tests:** about 2,200 `pytest` tests, run by GitHub Actions on every pull request.
 
-## Branch workflow
+## Team
 
-- **`dev`** is where everyone works and is the default branch. Every change reaches `dev` through a pull
-  request from a feature branch, with one approval from another team member and passing checks (D10).
-- **`main`** is locked. Nobody pushes to it directly. The only way in is a PR **from `dev`**, approved and
-  merged by the repo owner (@Adhithyan245).
-- Never commit raw data or sealed test labels.
+Built as a four-person team project. The original repository is
+[Adhithyan245/OpsPilot](https://github.com/Adhithyan245/OpsPilot); this repository mirrors its full commit history.
+
+| Member | Workstream |
+|---|---|
+| Adhi ([@Adhithyan245](https://github.com/Adhithyan245)) | Agent, models and integration: diagnosis schema, tool interface, agent loop, LLM-judge baseline |
+| **Pavani ([@Pavanijain03](https://github.com/Pavanijain03))** | **Data and ingestion: RCAEval ingestion, UTC evidence schema, evidence IDs and trust tags, Parquet + DuckDB store, tool query backends, group split, poisoned-log variant** |
+| Rohit ([@RohitAradhya247](https://github.com/RohitAradhya247)) | Verifier and router: checks, router and retry loop, audit log and replay, BARO-agreement filter |
+| Sonika ([@Sonikakv](https://github.com/Sonikakv)) | Evaluation, statistics and report: harness, metrics, risk–coverage curves, bootstrap CIs |
+
+## License
+
+[MIT](LICENSE)

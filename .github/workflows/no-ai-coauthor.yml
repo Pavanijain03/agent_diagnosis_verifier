@@ -31,7 +31,7 @@ jobs:
             /^[0-9a-f]{40}$/ {sha=$0; next}
             tolower($0) ~ tolower(pat) {print sha}' | sort -u)
           if [ -n "$BAD" ]; then
-            echo "These commits name an AI tool as co-author (CLAUDE.md section 8):"
+            echo "These commits name an AI tool as co-author (TEAM_RULES.md section 8):"
             echo "$BAD"
             echo "Amend the message to drop that line before pushing."
             exit 1
