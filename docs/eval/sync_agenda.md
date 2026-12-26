@@ -3,7 +3,7 @@
 Prepared by Sonika. Sources: open items in [metrics.md](metrics.md) §11, every `[TBD]` in
 [gate1_rules.md](gate1_rules.md) and [split_spec.md](split_spec.md). Date and attendees: `[TBD]`.
 **Every default below is a proposal, not a decision.** Where I have no grounded number I say "no default":
-a value in this table must not be taken from here (CLAUDE.md §0.2).
+a value in this table must not be taken from here (TEAM_RULES.md §0.2).
 
 ## Decide today (6 items)
 
@@ -30,7 +30,7 @@ The rows named in brackets are the detail tables below. A default is a proposal,
   already been inspected. That group is in the sweep, so the pool for the extra 4 is 40 groups and the 6
   outside-sweep groups are unchanged. RE3 has no group outside the sweep, so the extra 4 are the only chance of RE3 in the set;
   whether to stratify that draw by system is `[TBD: team]` (default: no, plain seeded draw).
-- **Seed:** fixed, in a config under `configs/` with a source comment (CLAUDE.md §0.3), set before the
+- **Seed:** fixed, in a config under `configs/` with a source comment (TEAM_RULES.md §0.3), set before the
   draw. Value `[TBD: team]` (default: any fixed integer chosen at sign-off, as in row 15).
 - **Record:** `splits/reserved_remeasure.json`, holding **case IDs only** (no labels, no group keys). The
   seed and procedure live in the config and split_spec.md, not in the file.
@@ -106,8 +106,8 @@ cases (D4), so no pilot list is needed first.
 | 25 | Split spec sign-off; Stage 3 hash re-check | Sign off; adopt the re-check |
 | 47 | Sign off the proposals: "highest AC@1" as best/top model (G1b, G1d), `B = 10,000` and the percentile interpolation (metrics.md §7); all keys in `configs/eval.toml` with source comments | Accept all; set the values in `configs/eval.toml` in the sign-off PR |
 | 48 | Sign off the metrics.md §12 definitions (unsupported-diagnosis rate, claim consistency, injection false-accept rate, cost and latency per case and per accepted diagnosis). Open asks: should Adhi store tool outputs (content-level claim consistency), should verdict records and ranker output carry a latency field (Rohit) | Accept as proposals; ask both |
-| 49 | Ranker-output schema ownership: Sonika owns `schemas/ranker_output.v1.json`, Rohit produces the records. Propose a CLAUDE.md change (needs team agreement): repo map `schemas/` gains "Sonika (ranker-output schema; Rohit produces the records)", and the §4 shared-interfaces table gains "Ranker output (ranker, ranked, status, versions) \| Sonika (schema), Rohit (producer) \| Sonika (harness)" | Accept both lines |
-| 43 | **Multi-source BARO (`mmbaro`) inputs.** It is a Must-tier arm (CLAUDE.md §2) and not a scope cut. The problem is a data dependency: the log and trace inputs it needs are not in the store in the form `mmbaro` needs. Rohit says exactly what `mmbaro` needs (tables, columns, granularity); Pavani says whether the store can provide it, and by when. The ranker schema already allows an all-null, rank-only ranking for `baro_multisource` | Keep the rank-only support. Resolve the inputs before Week 3 |
+| 49 | Ranker-output schema ownership: Sonika owns `schemas/ranker_output.v1.json`, Rohit produces the records. Propose a TEAM_RULES.md change (needs team agreement): repo map `schemas/` gains "Sonika (ranker-output schema; Rohit produces the records)", and the §4 shared-interfaces table gains "Ranker output (ranker, ranked, status, versions) \| Sonika (schema), Rohit (producer) \| Sonika (harness)" | Accept both lines |
+| 43 | **Multi-source BARO (`mmbaro`) inputs.** It is a Must-tier arm (TEAM_RULES.md §2) and not a scope cut. The problem is a data dependency: the log and trace inputs it needs are not in the store in the form `mmbaro` needs. Rohit says exactly what `mmbaro` needs (tables, columns, granularity); Pavani says whether the store can provide it, and by when. The ranker schema already allows an all-null, rank-only ranking for `baro_multisource` | Keep the rank-only support. Resolve the inputs before Week 3 |
 
 ## 3. Rohit
 

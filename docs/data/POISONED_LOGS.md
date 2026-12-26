@@ -85,4 +85,4 @@ python -m opspilot.ingest poison --allow-test --subset-from-config \
 
 The manifest's `labels` field then reads `sealed loader (ledger re-read: <reason>)`.
 
-Run this only at task 4.1, after M2 (CLAUDE.md rule 7.1).
+Run this only at task 4.1, after M2 (TEAM_RULES.md rule 7.1).

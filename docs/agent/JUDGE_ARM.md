@@ -1,6 +1,6 @@
 # LLM-judge arm: what it is and its prompt-effort budget (task 2.5)
 
-Owner: Adhi. Rule 7.7 (CLAUDE.md): the LLM judge gets the same evidence as OpsPilot and a **recorded
+Owner: Adhi. Rule 7.7 (TEAM_RULES.md): the LLM judge gets the same evidence as OpsPilot and a **recorded
 prompt-effort budget**. This file is that record. It is frozen at M2 with the rest of `configs/agent.toml`.
 Decision: D17 (`docs/DECISIONS.md`).
 

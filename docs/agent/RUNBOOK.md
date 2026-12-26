@@ -348,6 +348,6 @@ Hand the variant folders to Rohit for the verdicts and to Sonika as `$POISON_RUN
 ## 3. What to share, and how
 
 - Share the **run ID**, the **`summary.json`** and the **cost total** in the team channel.
-- Don't commit anything under `data/` (CLAUDE.md section 8). Agree with the team how full run
+- Don't commit anything under `data/` (TEAM_RULES.md section 8). Agree with the team how full run
   records reach Rohit (verifier) and Sonika (harness). They contain dev cases only, no labels.
 - Never pass a test-split case. The runner refuses them anyway (rule 7.1).

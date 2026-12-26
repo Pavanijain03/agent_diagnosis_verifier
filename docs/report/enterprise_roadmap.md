@@ -11,7 +11,7 @@ machine (D8). It shows whether a deterministic verifier works on recorded incide
 incidents can show whether it is worth deploying.
 
 Out of scope this term, and so the starting point for the roadmap: check 6 (recent change) and a change-event
-testbed, production connectors, SSO, multi-tenancy and a UI (CLAUDE.md section 2). Also not done this term, and so
+testbed, production connectors, SSO, multi-tenancy and a UI (TEAM_RULES.md section 2). Also not done this term, and so
 open for a pilot: Stage E (showing the gap), the DiagGuard-prompt and sanitization arms, and a second main-study
 model (all cut by D15).
 

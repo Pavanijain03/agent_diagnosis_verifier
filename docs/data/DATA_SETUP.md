@@ -74,7 +74,7 @@ pytest -q
 
 ## 4. Use it
 
-**Work on dev cases only.** The case lists are in `splits/dev.csv`. Never run tools or experiments on `splits/test.csv` cases before M2 (CLAUDE.md rule 7.1).
+**Work on dev cases only.** The case lists are in `splits/dev.csv`. Never run tools or experiments on `splits/test.csv` cases before M2 (TEAM_RULES.md rule 7.1).
 
 **Agent tools (Adhi):**
 

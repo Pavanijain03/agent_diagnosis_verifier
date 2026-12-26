@@ -5,7 +5,7 @@ with pointers.**
 
 ## Outline
 
-1. **Setup.** Python 3.11 or later; `pip install -e ".[dev]"`; `pytest -q`; the git hook setup (CLAUDE.md §9).
+1. **Setup.** Python 3.11 or later; `pip install -e ".[dev]"`; `pytest -q`; the git hook setup (TEAM_RULES.md §9).
 2. **Building the evidence store** from the raw data on a clean machine, and how to verify it (DATA_SETUP).
 3. **Versions to record.** Store schema, diagnosis schema, verdict-record schema, agent version, model IDs, digests
    and Ollama version (from the run operator's notes), RCAEval 1.12.0, verifier config hash.
@@ -18,7 +18,7 @@ with pointers.**
 6. **Re-running the harness** on dev; why the held-out run cannot be repeated by the team and what a reader with
    the sealed labels would do.
 7. **Placeholders.** `python scripts/list_report_placeholders.py` lists what remains unfilled.
-8. **Repository map** and owners (CLAUDE.md §3).
+8. **Repository map** and owners (TEAM_RULES.md §3).
 
 ## 12.2 Building the evidence store
 
@@ -75,6 +75,6 @@ and the one the sweep, driver and 4.1 manifests record.
 
 ## Draws from
 
-[CLAUDE.md](../../CLAUDE.md) §3, §8, §9 · [docs/data/DATA_SETUP.md](../data/DATA_SETUP.md) ·
+[TEAM_RULES.md](../TEAM_RULES.md) §3, §8, §9 · [docs/data/DATA_SETUP.md](../data/DATA_SETUP.md) ·
 [verifier/AUDIT_REPLAY.md](../verifier/AUDIT_REPLAY.md) · [agent/RUNBOOK.md](../agent/RUNBOOK.md) ·
 [split_spec.md](../eval/split_spec.md) · `configs/eval.toml`, `configs/agent.toml`, `configs/verifier.toml`.

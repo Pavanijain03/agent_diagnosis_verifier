@@ -6,7 +6,7 @@ Sonika (ranker format, arms). **Date:** 2026-11-09, updated 2026-11-10 for store
 from §4 in **store v1.1.0** (`b0a13c9`, on dev). I re-ingested re2-tt-004 with that code: the store
 rebuilds all four `mmbaro` inputs exactly (§4).
 
-Multi-source BARO is a Must-tier arm (CLAUDE.md §2; sync agenda item 43 on `sonika/week1`).
+Multi-source BARO is a Must-tier arm (TEAM_RULES.md §2; sync agenda item 43 on `sonika/week1`).
 
 ## 0. Short answers
 

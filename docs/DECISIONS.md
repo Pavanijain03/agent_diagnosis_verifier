@@ -1,6 +1,6 @@
 # Decision log
 
-Recorded team decisions. CLAUDE.md rule 0.1 treats these as a source of truth alongside the plans.
+Recorded team decisions. TEAM_RULES.md rule 0.1 treats these as a source of truth alongside the plans.
 Newest first. Each entry says who decided, what, why, and what happens next.
 
 ---
@@ -58,7 +58,7 @@ Newest first. Each entry says who decided, what, why, and what happens next.
   6. **Main model and judge.** gpt-oss-20b is the main model (D13 (c)) and the main judge (D14), **named by a config
      key** (`gpt-oss-20b`, `configs/agent.toml`), not by position or by result. **Task 3.3's metric** is the AC@1 and
      AC@3 of the BARO-onset ranking **minus** those of main BARO, with **paired cluster-bootstrap CIs**.
-- **Why:** these rules are written before the held-out run so that none is chosen after seeing it (CLAUDE.md rules
+- **Why:** these rules are written before the held-out run so that none is chosen after seeing it (TEAM_RULES.md rules
   7.2, 7.4, 7.5). Point 3 keeps D15's after-the-results choice from loosening the thresholds signed before Stage 1.
   Point 4 comes from the rehearsal showing that a fixed `c*` is undefined for an arm that submits on fewer than half
   the cases. Point 5 separates agent and judge runs, which are not deterministic and not re-run, from the verifier,
@@ -75,7 +75,7 @@ Newest first. Each entry says who decided, what, why, and what happens next.
   four:** Sonika and Pavani on #81 (2026-11-24/25), Rohit in the team chat (2026-11-25). Recorded by Adhi.
 - **Decision:**
   1. **Deadline.** All work is done by **2026-12-08**; the presentation is on **2026-12-09**; submission is by
-     **2026-12-10**. This closes the plan's `[NEEDS: deadline]` (CLAUDE.md section 10, PROJECT_PLAN.md, TEAM_PLAN.md).
+     **2026-12-10**. This closes the plan's `[NEEDS: deadline]` (TEAM_RULES.md section 10, PROJECT_PLAN.md, TEAM_PLAN.md).
      The start date and hours per person stay open.
   2. **Schedule** (a plan, not a gate; dates can move inside the deadline):
      - Gate 1 signed off by 2026-11-26.
@@ -113,7 +113,7 @@ Newest first. Each entry says who decided, what, why, and what happens next.
 - **Why:** the deadline leaves about two weeks, so the scope is cut now, in the plan's own order, rather than late.
   Freezing both check configurations before M2 keeps the secondary variant from becoming a rerun chosen after the
   held-out results.
-- **What changes:** CLAUDE.md section 10, PROJECT_PLAN.md and TEAM_PLAN.md record the deadline (in this PR). Nothing
+- **What changes:** TEAM_RULES.md section 10, PROJECT_PLAN.md and TEAM_PLAN.md record the deadline (in this PR). Nothing
   in the Gate 1 rules or thresholds changes.
 
 ---
@@ -378,7 +378,7 @@ Newest first. Each entry says who decided, what, why, and what happens next.
 - **Date:** 2026-11-15
 - **Decided by:** the team, at the team sync (recorded by Sonika). The roster freeze (task 1.3) is Adhi's, dated 2026-11-15.
 - **Decision:**
-  1. **Budget = $0.** This closes the CLAUDE.md §10 open item "API budget".
+  1. **Budget = $0.** This closes the TEAM_RULES.md §10 open item "API budget".
   2. **Stage 1 becomes an open-weights sweep** on local Ollama models, instead of frontier models. The plan's
      frontier sweep is replaced (see [docs/eval/deviations.md](eval/deviations.md), "Frontier sweep replaced by an
      open-weights sweep").
@@ -463,7 +463,7 @@ Newest first. Each entry says who decided, what, why, and what happens next.
   same question was raised on PR #15 (Adhi's point 6) and is answered by this entry.
 - **Decision:** The verifier, router and BARO-filter values listed in the table below
   may be used, marked `PROVISIONAL`, for dev work until M2. They come from `configs/verifier.toml`
-  and `configs/fault_signatures.toml` (owner Rohit, CLAUDE.md rule 0.3), and, from PR #30, the
+  and `configs/fault_signatures.toml` (owner Rohit, TEAM_RULES.md rule 0.3), and, from PR #30, the
   task 1.7 pilot copy `configs/verifier_pilot.toml` (see "What counts as covered"), under these
   conditions:
   1. **Only values the plans don't mark `[NEEDS]`.** This decision never sets a `[NEEDS]` value.
@@ -473,7 +473,7 @@ Newest first. Each entry says who decided, what, why, and what happens next.
      - the vacuous-path trigger ("Path check vacuous": random wrong services pass > `[NEEDS]`,
        same table);
      - all Gate 1 thresholds (G1b, G1d) and all success thresholds (coverage target, precision
-       margin, poisoned false-accept ceiling, RQ3 cost-precision margin; CLAUDE.md §1).
+       margin, poisoned false-accept ceiling, RQ3 cost-precision margin; TEAM_RULES.md §1).
   2. **It ends at M2.** By M2, every PROVISIONAL value is either tuned on dev at task 2.9 or
      confirmed as is. Then its `PROVISIONAL` marker is removed, and nothing changes after M2
      (rule 7.4). Tuning uses dev cases only (rule 7.1), never the test split, and excludes the
@@ -790,7 +790,7 @@ Newest first. Each entry says who decided, what, why, and what happens next.
   unchanged: no direct pushes, no force-push or deletion, changes only by a PR from `dev` that Adhi
   approves and merges (`lock-main` ruleset, CODEOWNERS, `main-from-dev-only` check).
 - **Still expected (team convention, not enforced):** don't force-push or delete `dev`, and run
-  `pytest -q` before pushing (CLAUDE.md section 8). The CI checks still run on every push to
+  `pytest -q` before pushing (TEAM_RULES.md section 8). The CI checks still run on every push to
   `dev`; they report, they don't block.
 
 ---
@@ -805,7 +805,7 @@ Newest first. Each entry says who decided, what, why, and what happens next.
   for backend optimisation to `data/store/tool_calls/<run_id>.jsonl` on the machine that runs the
   agent, so running there gives her the logs directly.
 - **How:** [docs/agent/RUNBOOK.md](agent/RUNBOOK.md). Run records and logs stay under `data/`,
-  which is git-ignored (CLAUDE.md section 8). They are not committed. Pavani shares the run ID and
+  which is git-ignored (TEAM_RULES.md section 8). They are not committed. Pavani shares the run ID and
   `summary.json` with the team.
 - **Amended 2026-11-11 (Adhi):** the Gate 0 pipeline check runs twice, on free options. Pavani
   runs Gemini 3.8 Flash on the free tier with a key from Adhi. Adhi runs a local Ollama model on
@@ -839,13 +839,13 @@ Newest first. Each entry says who decided, what, why, and what happens next.
 - **Why:** OpenRCA 2.0 matters for task 4.3 because its propagation paths were verified on real
   fault injections. If we synthesise the data, we write the propagation paths ourselves, and the
   path check (check 4) would only confirm our own generator's assumptions. That is not a valid test,
-  and it breaks CLAUDE.md rule 0.4.
+  and it breaks TEAM_RULES.md rule 0.4.
 - **Next:**
   1. Pavani checks whether RCABench is available and usable (access, format, whether it has
      verified propagation paths). Pavani reports that RCABench is the fallback named in the Revised
      Proposal; the proposal is not in this repo yet.
   2. If RCABench is usable, the team decides whether it replaces OpenRCA 2.0 for task 4.3, and the
-     plans and CLAUDE.md are updated in the same PR.
+     plans and TEAM_RULES.md are updated in the same PR.
   3. If it is not usable, OpenRCA 2.0 is cut. It is first in the scope-cut order and is a Should
      item, so the Must tier is unaffected.
 - **Outcome (2026-11-06):** Pavani's check (`docs/data/RCABENCH_CHECK.md`) found that RCABench

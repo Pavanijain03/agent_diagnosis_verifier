@@ -1,4 +1,4 @@
-# Agent, model-roster and cost settings (owner: Adhi). CLAUDE.md rule 0.3: no hidden numbers.
+# Agent, model-roster and cost settings (owner: Adhi). TEAM_RULES.md rule 0.3: no hidden numbers.
 # Every value says where it came from. "Adhi's proposal" values are NOT in the plans and are
 # frozen (or changed) at task 1.3 / M2.
 
@@ -196,7 +196,7 @@ cache_write_per_mtok = 0.0
 # Gemini 4 Carbon above; the OpenAI flagship, extra open-weights and low-cost slots were never filled.
 
 [gate1]
-# CLAUDE.md rule 7.2: Gate 1 rules and success thresholds are written, dated and signed off BEFORE
+# TEAM_RULES.md rule 7.2: Gate 1 rules and success thresholds are written, dated and signed off BEFORE
 # Stage 1 runs. Until signed_off = true, the runner allows only a single run (the Gate 0 case);
 # any sweep or judge pass with more than one run is refused. There is no flag to override this.
 # Set it in the same PR that records the sign-off (Sonika's docs/eval/gate1_rules.md), together

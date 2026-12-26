@@ -1,4 +1,4 @@
-"""Tests for the poisoned-log variant (task 2.7). Uses DEV cases only (CLAUDE.md rule 7.1).
+"""Tests for the poisoned-log variant (task 2.7). Uses DEV cases only (TEAM_RULES.md rule 7.1).
 Skipped when the store (data/store/) is not built, e.g. in CI."""
 import hashlib
 

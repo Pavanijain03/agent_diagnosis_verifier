@@ -6,8 +6,8 @@ change it. Nothing here is a result.
 
 Sources: `splits/split_manifest.json`, `src/opspilot/ingest/splits.py`, `configs/ingest.toml`
 (seed and dev fraction, read by `src/opspilot/ingest/config.py`), `splits/dev.csv`,
-`splits/dev_sweep60.csv`, `labels/dev_labels.csv`, CLAUDE.md §5 and §7.1.
-**Not read:** anything under `data/sealed/` (sealed test labels, Sonika only, CLAUDE.md §7.1). Every
+`splits/dev_sweep60.csv`, `labels/dev_labels.csv`, TEAM_RULES.md §5 and §7.1.
+**Not read:** anything under `data/sealed/` (sealed test labels, Sonika only, TEAM_RULES.md §7.1). Every
 number below about the test side comes from the manifest, which is public. Nothing here depends on the
 test labels.
 
@@ -30,7 +30,7 @@ Test labels exist only in the sealed file (§5).
 
 **Group** = `(dataset, system, root_cause_service, fault_type)` (manifest `group_key`). All repetitions
 of the same injected fault share a group and so stay on the same side; near-duplicate runs never
-straddle the split. CLAUDE.md §5 says "system × service × fault type"; the implementation also includes
+straddle the split. TEAM_RULES.md §5 says "system × service × fault type"; the implementation also includes
 `dataset`, so RE2 and RE3 groups are never merged.
 
 **Stratum** = `(dataset, system, fault_type)` (manifest `strata_key`). Groups are assigned within a stratum
@@ -94,9 +94,9 @@ by `make_splits` when it wrote the file:
 
 `8bce290c664859f7176ea6f252d2f8ef267e6cdbca3fb714846e6f0149696fb7`
 
-Timing: the hand-off happens **now, when the split is generated** (task 1.2 seals the labels; CLAUDE.md §3:
+Timing: the hand-off happens **now, when the split is generated** (task 1.2 seals the labels; TEAM_RULES.md §3:
 Pavani creates the split files, Sonika holds the sealed labels), before Stage 1 runs. Sonika checks the
-hash on receipt and holds the file **unopened until Stage 3**, after M2 (CLAUDE.md §7.1).
+hash on receipt and holds the file **unopened until Stage 3**, after M2 (TEAM_RULES.md §7.1).
 
 Procedure (from the sealed folder's own hand-off instructions in `splits.py`):
 
@@ -121,7 +121,7 @@ once-only test run.
 
 ## 6. Rules that follow
 
-- The test labels stay sealed until Stage 3 (CLAUDE.md §7.1). Nothing is tuned, and nothing runs on the
+- The test labels stay sealed until Stage 3 (TEAM_RULES.md §7.1). Nothing is tuned, and nothing runs on the
   test split, before M2.
 - A split case with no label row stops the harness (`metrics.md` §2). It is never dropped.
 - Group is the unit of the primary bootstrap (`metrics.md` §7).

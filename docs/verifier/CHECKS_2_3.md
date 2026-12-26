@@ -128,7 +128,7 @@ Signals: the `signal` of every `anomaly` claim whose `service` is `root_cause.se
 ## Observed on `re2-tt-004` (2026-11-11, one dev case, read-only; not tuning)
 
 Run with the three hand-made fixtures against Rohit's local store. These are **observations** with
-the provisional values, not expected outputs (CLAUDE.md rule 0.6).
+the provisional values, not expected outputs (TEAM_RULES.md rule 0.6).
 
 **Run 1** (search from `baseline_end` = 04:47:31): check 3 failed the correct fixture, with the root
 cause 35 s after the symptom. **Run 2**, after `onset_search_start = "alert_ts - 15 s"` (window from

@@ -37,7 +37,7 @@ than guess ("a confident wrong answer is worse than an honest uncertain one").
 | `get_trace_path` | call paths between two services, a service's call edges, or one trace's spans | at most 10 hops |
 | `get_recent_changes` | deployment and config changes; always empty for RCAEval, and no check uses it this term | — |
 
-Every tool is read-only: none can change stored evidence (CLAUDE.md section 4). Every row a tool returns carries its
+Every tool is read-only: none can change stored evidence (TEAM_RULES.md section 4). Every row a tool returns carries its
 evidence ID and trust tags (section 2.3). Three rules apply to every tool result:
 - **A result over 24,000 characters is refused, not truncated** (`max_result_chars`), with "narrow the query". The
   cap is measured on the text the model actually reads (#52), so truncation can never silently drop evidence.
@@ -166,7 +166,7 @@ held-out report's verifier provenance names `685acb46…` (main) and `8e2d267c�
 
 The diagnosis is a versioned JSON document (`schemas/diagnosis.v1.json`, **v1.1.0**; full description in
 `docs/agent/DIAGNOSIS_SCHEMA.md`). It is a shared interface: it changes only with a version bump and the whole team
-told (CLAUDE.md section 4).
+told (TEAM_RULES.md section 4).
 
 | Field | What it holds |
 |---|---|

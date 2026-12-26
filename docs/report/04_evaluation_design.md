@@ -3,7 +3,7 @@
 Owner: Sonika. Status: **written from decided documents; contains no results.** Sources are named at the
 end of each subsection. Every value comes from [configs/eval.toml](../../configs/eval.toml), the signed-off
 [Gate 1 rules](../eval/gate1_rules.md), or the definitions in [metrics.md](../eval/metrics.md). Where a value
-is not decided, this section says **open** and does not fill it in (CLAUDE.md §0.2). Section 4.10 lists the
+is not decided, this section says **open** and does not fill it in (TEAM_RULES.md §0.2). Section 4.10 lists the
 status of each definition.
 
 ## 4.1 The question and what counts as an answer
@@ -37,7 +37,7 @@ data is synthesised (decision D1).
 
 | Item | Value |
 |---|---|
-| Group key | `(dataset, system, root_cause_service, fault_type)`. CLAUDE.md §5 says "system × service × fault type"; the implementation also keeps `dataset`, so RE2 and RE3 groups are never merged |
+| Group key | `(dataset, system, root_cause_service, fault_type)`. TEAM_RULES.md §5 says "system × service × fault type"; the implementation also keeps `dataset`, so RE2 and RE3 groups are never merged |
 | Stratum used to balance | `(dataset, system, fault_type)` (31 strata) |
 | Dev / test | 144 / 216 cases (dev share target 0.4; 144 of 360 is exactly 0.4) |
 | Group leakage between dev and test | 0 groups |
@@ -69,7 +69,7 @@ team sign-off.
   unopened until Stage 3. The hash proves the file is byte-for-byte the one the split was
   generated with; it says nothing about the labels' contents.
 - Nothing is tuned, and nothing runs on the test split, before milestone M2 (parameters frozen). The test
-  labels are opened once, at Stage 3, and every Must arm runs once (CLAUDE.md §7.1, §7.4, §7.5).
+  labels are opened once, at Stage 3, and every Must arm runs once (TEAM_RULES.md §7.1, §7.4, §7.5).
 - The harness refuses `splits/test*` and `data/sealed/` through its guards, and the reserved and pilot loaders
   fail closed on a missing file or a hash mismatch.
 - **Adopted:** the sealed file's hash is re-checked before opening it, and the held-out report records the labels'
@@ -79,7 +79,7 @@ team sign-off.
   cases from telemetry presence only (whether an entity appears as a pod, a log source or a span service). It
   uses no labels, and that telemetry is model input at test time too (split_spec.md §6).
 
-*Sources: split_spec.md §1–§6; configs/ingest.toml; CLAUDE.md §7.*
+*Sources: split_spec.md §1–§6; configs/ingest.toml; TEAM_RULES.md §7.*
 
 ## 4.3 Reserved re-measurement groups and the pilot (decision D6)
 
@@ -118,7 +118,7 @@ diagnoses come from the top sweep model, or a model of its family (D9 (b), 2026-
 - **First-pass sharing.** The verdict arms (the judge, the filter and OpsPilot, main and full-system) read the same first diagnosis from the same agent run, so
   they differ only in what they accept (task 2.6). AC@1 and AC@3 are therefore identical across arms that
   share a diagnosis; verifiers change which diagnoses are accepted, not which are right.
-- **Fairness.** The judge gets the same evidence as OpsPilot and a recorded prompt-effort budget (CLAUDE.md §7.7): 15 tool calls, 20 turns, replies capped at `min(8000, the model's cap)` tokens (`docs/agent/JUDGE_ARM.md`). Its prompt is frozen as first written and never tuned (D17), a departure from task 2.5's "tuned prompt" that favours OpsPilot (sections 9 and 10).
+- **Fairness.** The judge gets the same evidence as OpsPilot and a recorded prompt-effort budget (TEAM_RULES.md §7.7): 15 tool calls, 20 turns, replies capped at `min(8000, the model's cap)` tokens (`docs/agent/JUDGE_ARM.md`). Its prompt is frozen as first written and never tuned (D17), a departure from task 2.5's "tuned prompt" that favours OpsPilot (sections 9 and 10).
 - **Models.** The main study uses `gpt-oss-20b` alone, as the diagnosing model and as the judge (D13 (c), D14, D16 (6)). The second main-study model and the RQ3 model comparison are not run (D15 (4)). The DiagGuard-prompt and sanitization arms and Stage E are cut (D15 (4)).
 - **Primary analysis** uses attempt 1 and repeat 1 for every arm. The retry loop (rejected diagnoses go back at
   most twice, so at most 3 attempts) is a separate, labelled analysis on the final attempt. Repeated runs are
@@ -226,7 +226,7 @@ is decided on the pooled point estimate.
 
 ## 4.7 Gate 1: rules, pre-registration and sign-off
 
-Gate 1 is decided by rules written and dated **before Stage 1 ran** (CLAUDE.md §7.2). The team signed them off
+Gate 1 is decided by rules written and dated **before Stage 1 ran** (TEAM_RULES.md §7.2). The team signed them off
 on **2026-11-15 (#22)**; Adhi, Pavani, Rohit and Sonika approved. The sign-off also set
 `[gate1] signed_off = true` in `configs/agent.toml`, which is what unlocked sweep and judge passes of more than
 one run. The team follows the rules even if it dislikes the outcome.

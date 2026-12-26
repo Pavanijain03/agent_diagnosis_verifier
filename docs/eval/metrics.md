@@ -10,7 +10,7 @@ Gate 1 has run and was signed off in writing (the Gate 1 decision record, PR #81
 
 ## 0. Scope and sources
 
-Sources: [PROJECT_PLAN.md](../PROJECT_PLAN.md) §1 and §6, [CLAUDE.md](../../CLAUDE.md) §6,
+Sources: [PROJECT_PLAN.md](../PROJECT_PLAN.md) §1 and §6, [TEAM_RULES.md](../TEAM_RULES.md) §6,
 [schemas/diagnosis.v1.json](../../schemas/diagnosis.v1.json),
 [schemas/judge_verdict.v1.json](../../schemas/judge_verdict.v1.json),
 [schemas/verdict_record.v1.json](../../schemas/verdict_record.v1.json) and
@@ -41,7 +41,7 @@ The harness reads only `case_id`, `system`, `root_cause_service` and `fault_type
 It never reads `raw_key` or `root_cause_note` (the first encodes the answer; the second is free text).
 
 **Sealed labels.** These definitions apply unchanged to the held-out run, but this file says
-nothing about its contents. The harness never reads the sealed test labels before M2 (CLAUDE.md §7.1).
+nothing about its contents. The harness never reads the sealed test labels before M2 (TEAM_RULES.md §7.1).
 
 ## 1. Evaluation set and unit of analysis
 
@@ -267,7 +267,7 @@ Rules:
   the verdict.
 - **Judge ordering: a proposal, not a decision.** The OpsPilot and BARO-filter ordering uses the verdict
   tier first. Sonika proposes the same rule for the judge so that the verdict arms are compared under one
-  ordering (CLAUDE.md §7.7), pending team sign-off (sync agenda item 20). It is the config key
+  ordering (TEAM_RULES.md §7.7), pending team sign-off (sync agenda item 20). It is the config key
   `ranking.judge_order`, read by the harness, not fixed in code; the other ordering can be reported as a
   sensitivity curve.
 - Scores never use the label. Any tuned parameter is fitted on dev only and frozen at M2.
@@ -351,7 +351,7 @@ precision, AURC).
   the drawn groups** (a group drawn twice contributes its cases twice). The resampled size `N_b` varies
   by resample, and every metric is recomputed with `N_b` as its denominator. A case brings along all of
   its runs and labels, including non-submitted ones.
-- **Why primary.** The split is grouped by system × service × fault type (CLAUDE.md §5), and each group
+- **Why primary.** The split is grouped by system × service × fault type (TEAM_RULES.md §5), and each group
   holds repeated injections of the same fault. Cases in a group are correlated, so a case-level
   bootstrap would give intervals that are too narrow. From `labels/dev_labels.csv` at time of writing:
   the 144 dev cases form 47 groups (44 of size 3, 3 of size 4); the 60 sweep cases form 41 groups
@@ -363,7 +363,7 @@ precision, AURC).
 - **Interval:** 95% percentile interval: the 2.5th and 97.5th percentiles of the `B` resampled
   values (linear interpolation, numpy's default). **The interpolation choice, `"linear"`, is signed off 2026-11-15 (#22)**; key `bootstrap.percentile_interpolation`.
 - **Seed:** one fixed seed, a non-negative integer. Value `20261112`, **signed off 2026-11-15 (#22)** (arbitrary, fixed before any results are seen), key `bootstrap.seed` in
-  `configs/eval.toml` with a comment saying where it came from (CLAUDE.md §0.3); not hard-coded. The
+  `configs/eval.toml` with a comment saying where it came from (TEAM_RULES.md §0.3); not hard-coded. The
   chance arm's seed is a separate key, `chance.seed`, value `20261113`, also **signed off 2026-11-15 (#22)**. One seed gives two independent
   streams, one for the cluster draws and one for the case-level draws.
 - **Shared resamples:** the group draws (and the case draws for the sensitivity run) are generated once
@@ -459,7 +459,7 @@ are not used.
 ## 9. Input requirements on the verifier's records
 
 What the harness needs from `verdict_record` files. These are requests to Rohit (shared interface,
-CLAUDE.md §4); the schema, the validator and `docs/verifier/VERDICT_RECORD.md` change together and the
+TEAM_RULES.md §4); the schema, the validator and `docs/verifier/VERDICT_RECORD.md` change together and the
 version is bumped as that file's "Changing this schema" section says. Sonika is told before merge.
 
 | # | Requirement | Fields | Harness behaviour |
@@ -668,11 +668,11 @@ strict variants do not apply). For a record with `status = ok`, `s*` = `label.ro
 | Success thresholds: the precision margins (5 points over the judge and over the BARO-agreement filter, each with the interval excluding 0) and the poisoned false-accept limit (a rise of at most 5 points, paired; D9 (a)) are signed off 2026-11-15 (#22). **Still open: the RQ3 cost-precision margin** | plan §1 |
 
 Reminder: success thresholds and Gate 1 rules are written and dated before Stage 1 runs, with team
-sign-off (CLAUDE.md §7.2).
+sign-off (TEAM_RULES.md §7.2).
 
 ## 12. Remaining plan §6 metrics (proposals)
 
-Plan §6 and CLAUDE.md §6 list four metrics this file had not defined. Each definition below is a
+Plan §6 and TEAM_RULES.md §6 list four metrics this file had not defined. Each definition below is a
 **proposal, `[TBD: team sign-off]`**. All use attempt 1 and repeat 1 (§1), per model (`model_key`) and, for
 verdict arms, per arm; accepted means `d_i = accept` (§4). CIs are as in §7. None is a result.
 

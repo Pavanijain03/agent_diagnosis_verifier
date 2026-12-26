@@ -34,5 +34,5 @@ To get started, see `DATA_SETUP.md`. Every tunable value (split ratio, seed, swe
 1. **The 40/60 split, per task 1.2.** If Sonika's group-split spec (task 0.7) differs, run `python -m opspilot.ingest split --dev-frac X`. Only the split files change; the store stays the same.
 2. **Alert = the system's entry service at the RCAEval injection time.** This hands the agent the onset time.
 3. **Baseline window = data start to `alert_ts` − 30 s.**
-4. **Sock Shop has no traces in RCAEval.** So Sock Shop cases have no call edges, only `shared_host` edges from observed pod placement. No topology is filled in from outside the data (CLAUDE.md rule 0.4). How check 4 handles Sock Shop is for Rohit and the team to decide.
+4. **Sock Shop has no traces in RCAEval.** So Sock Shop cases have no call edges, only `shared_host` edges from observed pod placement. No topology is filled in from outside the data (TEAM_RULES.md rule 0.4). How check 4 handles Sock Shop is for Rohit and the team to decide.
 5. **Train Ticket's gateway isn't traced.** Root spans are attributed to it as `entry_call` edges.

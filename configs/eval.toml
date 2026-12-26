@@ -1,4 +1,4 @@
-# Evaluation-harness settings (owner: Sonika). CLAUDE.md rule 0.3: no hidden numbers.
+# Evaluation-harness settings (owner: Sonika). TEAM_RULES.md rule 0.3: no hidden numbers.
 #
 # Every tunable value the metrics layer reads goes here, with a comment saying where it came from.
 # A value that is still [TBD: team] in docs/eval/metrics.md is NOT set in this file: its line is

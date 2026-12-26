@@ -1,5 +1,5 @@
 #!/bin/sh
-# Strips AI co-author / attribution lines from commit messages (CLAUDE.md section 8).
+# Strips AI co-author / attribution lines from commit messages (TEAM_RULES.md section 8).
 # Enable once per clone:  git config core.hooksPath .githooks
 msg="$1"
 tmp="$msg.tmp"

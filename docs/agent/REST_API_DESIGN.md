@@ -1,7 +1,7 @@
 # OpsPilot verification API: design (extension, proposal)
 
 Owner: Adhi. Status: **design agreed by the team** (team chat, 2026-12-03, as Adhi reports): build it as an extension. The three open questions at the end are still open. Plan scope: the Could tier's "REST wrapper"
-(CLAUDE.md section 2), and Phase 2's "REST/gRPC API" in the enterprise roadmap (`docs/report/enterprise_roadmap.md`).
+(TEAM_RULES.md section 2), and Phase 2's "REST/gRPC API" in the enterprise roadmap (`docs/report/enterprise_roadmap.md`).
 **Not part of the measured study:** it is built after M2, changes nothing that was frozen, and the report presents
 it as an extension, outside the results.
 
@@ -23,7 +23,7 @@ roadmap's pilot phase, and it gives the Dec 9 presentation a live demo.
 |---|---|
 | M2 freeze: nothing under `src/` or `configs/` changes (rule 7.4; `docs/eval/m2_freeze.json` hashes the git-tracked `src/` tree and seven configs) | The code lives in a new top-level folder, `extensions/rest_api/`, outside `src/`, and only **imports** the frozen `opspilot` package. It adds **no dependency**: the HTTP layer is the standard library's `http.server` (the installed FastAPI 0.115.0 doesn't run with the installed Starlette 1.10.0, and a new dependency isn't worth it), so `pyproject.toml` is unchanged. The held-out freeze checks keep passing |
 | The test set is sealed (rule 7.1) | Dev cases only. Every check already calls `guards.assert_cases_allowed([case_id], None)`, which refuses a test case without a `HeldOutPass`. The API never calls `open_held_out()`, so it can't verify, or probe, a test case. Reserved (D6) cases are refused too (`pilot.load_reserved`) |
-| Tools are read-only (CLAUDE.md section 4) | The API reads the store through `EvidenceTools(log_calls=False)`, the same read-only connection the batch producers use. It writes only its own request log under `data/` (never committed) |
+| Tools are read-only (TEAM_RULES.md section 4) | The API reads the store through `EvidenceTools(log_calls=False)`, the same read-only connection the batch producers use. It writes only its own request log under `data/` (never committed) |
 | No invented numbers (rule 0.3) | It adds no threshold or setting: every check reads `configs/verifier.toml` (or `verifier_full_system.toml`) exactly as frozen. Its only settings (host, port, request-size cap) are in `extensions/rest_api/settings.toml`, each with its source |
 | Reproducibility (rule 7.6) | Every response carries `versions` (verifier, diagnosis schema, config SHA-256) and whether the live configs match the M2 record |
 

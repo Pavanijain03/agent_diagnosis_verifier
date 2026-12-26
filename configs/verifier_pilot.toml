@@ -15,7 +15,7 @@
 # scope table as an excluded copy.
 #
 # ------------------------------------------------------------------ copy of configs/verifier.toml
-# Verifier and router settings (owner: Rohit). CLAUDE.md rule 0.3: no hidden numbers.
+# Verifier and router settings (owner: Rohit). TEAM_RULES.md rule 0.3: no hidden numbers.
 #
 # Every threshold the checks, the router and the BARO-agreement filter use goes in this file,
 # with a comment saying where it came from. None are set yet: they are [NEEDS] in the plans and

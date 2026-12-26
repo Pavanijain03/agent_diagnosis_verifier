@@ -304,7 +304,7 @@ gh pr create --base dev --title "M2: freeze record" \
   --reviewer Adhithyan245 --reviewer pavanijain03 --reviewer RohitAradhya247
 ```
 
-Replace `<SHA>` in the body with the dev SHA you posted. Needs one approval and the `pytest` and `commit-messages` checks (CLAUDE.md section 8). **Do not merge anything else into dev between writing the record and merging it:** any change to `src/` or a config makes the record stale, and then the loader refuses. If dev moves, delete the branch and redo 3.2 from the new dev.
+Replace `<SHA>` in the body with the dev SHA you posted. Needs one approval and the `pytest` and `commit-messages` checks (TEAM_RULES.md section 8). **Do not merge anything else into dev between writing the record and merging it:** any change to `src/` or a config makes the record stale, and then the loader refuses. If dev moves, delete the branch and redo 3.2 from the new dev.
 
 After the merge:
 
@@ -449,7 +449,7 @@ The labels hash in the marker must equal the manifest's `sealed_test_labels_sha2
 
 Check the report's validity section against the table in 2.3 (with `mode` held-out for 3.3 and 4.2). A held-out folder must cover exactly the run's case list and every submitted attempt-1 run (`stage34_readers.md`, point 11); a dev folder is refused here.
 
-Do not commit `reports/` until you have checked what it contains and agreed it with the team; the main-study outputs are aggregates, but the check is yours (CLAUDE.md section 8: no sealed labels in the repo).
+Do not commit `reports/` until you have checked what it contains and agreed it with the team; the main-study outputs are aggregates, but the check is yours (TEAM_RULES.md section 8: no sealed labels in the repo).
 
 ---
 
@@ -535,7 +535,7 @@ What to check afterwards, without re-running anything:
 - The ledger has a new label-read entry with your reason (the report prints it) and a `decoy_reads` entry.
 - The headline arms table is byte-identical to section 4.3's: `diff reports/$HDRY-main_study/main_study_arms.csv reports/$HDRY-main_study-4_1/main_study_arms.csv`. The same inputs, seed and labels must give the same numbers. A difference is a bug to report, not a number to choose between: report both runs and the diff.
 - The `poisoning` section reports false-accept rate per attack family, pooled, and `benign_control`, and the paired rise against the clean runs; the success criterion reads the pooled point estimate, at most `poisoning_rise_points` (5). Points taken in #122 (few groups: point estimates only; pooled weighting; clean false-accept definition) are listed in `stage34_readers.md`; state them in the report.
-- Commit nothing from `data/sealed/poison` (CLAUDE.md section 8: never commit `data/`).
+- Commit nothing from `data/sealed/poison` (TEAM_RULES.md section 8: never commit `data/`).
 
 If 4.1 is cut, say so in the report and leave this section unrun.
 

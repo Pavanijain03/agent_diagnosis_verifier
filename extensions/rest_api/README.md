@@ -113,7 +113,7 @@ The page is written to `data/cards/` (never committed).
 
 ## Demo page (demo-only extension, outside the plan's scope)
 
-CLAUDE.md lists UI as out of scope this term. This page is a demo of the API only, agreed as a demo-only extension
+TEAM_RULES.md lists UI as out of scope this term. This page is a demo of the API only, agreed as a demo-only extension
 (Pavani, 2026-12-05), and not part of the study or its results. With the server running, open
 `http://127.0.0.1:8765/`:
 It's a control room, laid out like an on-call observability tool, with seven screens (left rail; Ctrl+K opens a

@@ -11,7 +11,7 @@ Owner: Sonika. The motivating-case text is Adhi's (Stage E, task E.1; D15 (4) cu
    It is an example, not a measurement: one case, run while the agent and its settings were still
    changing. Rates come from the Stage 1 sweep (section 5).
 3. **What OpsPilot is.** A deterministic, agent-agnostic verifier: it runs deterministic checks against stored
-   evidence and returns Accept, Reject or Not sure (CLAUDE.md §1; section 3).
+   evidence and returns Accept, Reject or Not sure (TEAM_RULES.md §1; section 3).
 4. **Core question** (verbatim from PROJECT_PLAN §1): at matched coverage, does a deterministic verifier accept
    fewer wrong or unsupported diagnoses than an LLM-judge verifier and a BARO-agreement filter, on held-out
    RCAEval cases? RQ2 (poisoning) and RQ3 (cost) are named in the plan; their full wording is in the Revised
@@ -31,5 +31,5 @@ Owner: Sonika. The motivating-case text is Adhi's (Stage E, task E.1; D15 (4) cu
 
 ## Draws from
 
-[PROJECT_PLAN.md](../PROJECT_PLAN.md) §1, §2, §9 · [CLAUDE.md](../../CLAUDE.md) §1–§2 · [motivating_case.md](motivating_case.md)
+[PROJECT_PLAN.md](../PROJECT_PLAN.md) §1, §2, §9 · [TEAM_RULES.md](../TEAM_RULES.md) §1–§2 · [motivating_case.md](motivating_case.md)
 · [DECISIONS.md](../DECISIONS.md) D8.

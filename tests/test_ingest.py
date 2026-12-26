@@ -26,7 +26,7 @@ def _stored_cases() -> set[str]:
 
 def _dev_case(system: str, dataset: str | None = None) -> str:
     """First DEV case of a system that is in the store (so a partial store works). Tests never
-    touch test-split cases (CLAUDE.md rule 7.1). Skips the test if the store has none."""
+    touch test-split cases (TEAM_RULES.md rule 7.1). Skips the test if the store has none."""
     dev = pd.read_csv(config.SPLITS_DIR / "dev.csv")
     dev = dev[(dev.system == system) & (dev.case_id.isin(_stored_cases()))]
     if dataset:
@@ -73,14 +73,14 @@ def test_catalog_has_360_cases_with_opaque_ids():
     assert len(cat) == 360
     assert sum(c.dataset == "RE2" for c in cat) == 270
     assert len({c.case_id for c in cat}) == 360
-    # Opaque IDs, checked without reading any label (CLAUDE.md rule 7.1).
+    # Opaque IDs, checked without reading any label (TEAM_RULES.md rule 7.1).
     import re
     assert all(re.fullmatch(r"re[23]-(ob|ss|tt)-\d{3}", c.case_id) for c in cat)
 
 
 def test_split_is_grouped_and_balanced():
     """Synthetic labels shaped like RE2 (3 systems x 5 services x 6 faults x 3 reps), so the
-    split logic is tested without reading any real label (CLAUDE.md rule 7.1)."""
+    split logic is tested without reading any real label (TEAM_RULES.md rule 7.1)."""
     rows = [{"case_id": f"{sy}-{sv}-{f}-{r}", "dataset": "RE2", "system": sy,
              "root_cause_service": f"svc{sv}", "fault_type": f, "repetition": r}
             for sy in ("OB", "SS", "TT") for sv in range(5)
@@ -149,7 +149,7 @@ def test_trace_path_from_symptom_reaches_services():
         r = t.get_trace_path(cid, sym, dst, include_shared_host=False)
         assert r["paths"], f"{system}: no path {sym} -> {dst}"
     # Sock Shop has no traces, so it has no call edges: only shared-host edges (observed
-    # pod placement). Nothing is filled in from outside the data (CLAUDE.md rule 0.4).
+    # pod placement). Nothing is filled in from outside the data (TEAM_RULES.md rule 0.4).
     cid = _dev_case("SS")
     types = set(t.con.execute("SELECT DISTINCT edge_type FROM call_graph WHERE case_id=?", [cid]).df().edge_type)
     assert types == {"shared_host"}

@@ -1,7 +1,7 @@
 # Verdict record schema v1.2.0 (and v1.3.0 for poisoned-overlay records)
 
 Owner: Rohit. Consumer: Sonika (evaluation harness). Task 0.4. This is a shared interface
-(CLAUDE.md section 4): it does not change without telling everyone, and any change bumps the version.
+(TEAM_RULES.md section 4): it does not change without telling everyone, and any change bumps the version.
 
 - Machine-readable schema: [schemas/verdict_record.v1.json](../../schemas/verdict_record.v1.json)
 - Pydantic model and validation: `opspilot.verifier.record` (`VerdictRecord`,

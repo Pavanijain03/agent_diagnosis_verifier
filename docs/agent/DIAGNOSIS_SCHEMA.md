@@ -1,7 +1,7 @@
 # Diagnosis schema v1.1.0
 
 Owner: Adhi. Consumers: Rohit (verifier), Sonika (evaluation). This is a shared interface
-(CLAUDE.md section 4): do not change it without telling everyone, and bump the version on any change.
+(TEAM_RULES.md section 4): do not change it without telling everyone, and bump the version on any change.
 
 - Machine-readable schema: [schemas/diagnosis.v1.json](../../schemas/diagnosis.v1.json)
 - Validation: `opspilot.agent.diagnosis.validate_diagnosis(diag, case_id=..., known_services=...)`. It

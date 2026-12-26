@@ -42,7 +42,7 @@ python scripts/list_report_placeholders.py
 
 ## Decisions the report depends on that are still open
 
-Reported as open wherever they matter; none is filled in with a guess (CLAUDE.md §0.2):
+Reported as open wherever they matter; none is filled in with a guess (TEAM_RULES.md §0.2):
 
 - the RQ3 cost-precision margin (its form; with one model there is no model comparison, D15);
 - G1c's tie-break for equal counts (checks 4 and 7 tie at 0).
@@ -57,9 +57,9 @@ Everything else Gate 1 and the success thresholds set was signed off on 2026-11-
 ## Rules every writer follows
 
 - Never read, open, print or copy `splits/test*`, `data/sealed/` or `data/*.zip`. Held-out numbers come only from
-  Stage 3's single run (CLAUDE.md §7.1, §7.5).
+  Stage 3's single run (TEAM_RULES.md §7.1, §7.5).
 - Every claim must trace to a plan, a decision, a repo document or a run record. No invented numbers, thresholds,
-  model IDs or prices (CLAUDE.md §0).
+  model IDs or prices (TEAM_RULES.md §0).
 - Report negative results as found; never re-run or tune to improve a number.
 - Say "the study's answer applies to open-weights agents" wherever a conclusion is stated (section 9.1).
 - The Revised Proposal is not in the repository; do not guess its contents.

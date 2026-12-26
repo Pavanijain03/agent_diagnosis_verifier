@@ -1,5 +1,5 @@
 """Shared onset detector (task 1.6). The series here are tiny HAND-WRITTEN test inputs for the
-detector's rules, not stand-ins for RCAEval data (CLAUDE.md rule 0.4); no store is read."""
+detector's rules, not stand-ins for RCAEval data (TEAM_RULES.md rule 0.4); no store is read."""
 from __future__ import annotations
 
 import math

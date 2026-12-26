@@ -57,7 +57,7 @@ identical output apart from `produced_at`. About 1.2 s end to end, including imp
   read-only export of `sonika/harness`; her code isn't imported here).
 - **No golden test against the raw zip.** §7 step 6 planned one. Finding the case's folder needs
   `ingest.catalog.load_catalog()`, which parses every folder name in the zip, test cases included,
-  and folder names encode the root cause (CLAUDE.md rule 7.1). The equality was checked once on
+  and folder names encode the root cause (TEAM_RULES.md rule 7.1). The equality was checked once on
   2026-11-09 (§3); the store-backed test checks the same numbers instead.
 - **Scores rounded before the tie-break; tie groups.** BARO's scores are rounded to
   `[baro].score_significant_digits` (**10, provisional**, Rohit 2026-11-10) before the sort. Scores
@@ -174,7 +174,7 @@ stable, so tied scores keep the input column order, which differs between the ra
 tie-break, the two rankings are identical. Step 6 makes the ranking independent of column order,
 which replay (PP §8) needs.
 
-**Dev only.** BARO uses no labels, but CLAUDE.md §7 rule 1 forbids running anything on the test
+**Dev only.** BARO uses no labels, but TEAM_RULES.md §7 rule 1 forbids running anything on the test
 split before M2. The BARO step refuses any case not in `splits/dev.csv`, the same fail-closed
 allowlist the agent runner uses.
 
@@ -194,7 +194,7 @@ Measured 2026-11-09 on Rohit's machine, `re2-tt-004` (Train Ticket, 68 entities,
 So **about 0.2 s per case** after a one-time import. That's one Train Ticket case only; OB and SS
 weren't measured, since only `re2-tt-004` is ingested here. Even at 10× slower, all 144 dev cases
 take under 5 minutes. BARO is free: no API calls, nothing for the cost log. Ingestion, not BARO, is
-the bottleneck (critical path, CLAUDE.md §5).
+the bottleneck (critical path, TEAM_RULES.md §5).
 
 **BARO runs once per case, not once per diagnosis.** It doesn't read the diagnosis, so one saved
 ranking serves every model, attempt and arm on that case (section 6).
@@ -240,7 +240,7 @@ Other fields:
 **BARO's version in the record.** The verdict record has no field for the RCAEval version or the
 window. Proposal, with no schema change: put them in `configs/verifier.toml [baro]`, so they're
 covered by `verifier_config_sha256`, and have the BARO step **refuse to run** if the installed
-`RCAEval` version differs from the config. Draft keys (all with source comments, per CLAUDE.md
+`RCAEval` version differs from the config. Draft keys (all with source comments, per TEAM_RULES.md
 rule 0.3): `implementation = "RCAEval.e2e.baro.baro"`, `rcaeval_version = "1.12.0"`,
 `window_minutes = 20` (RCAEval `STANDARD_LENGTH`), `network_only_entities` (STORE_SCHEMA, I10),
 `tie_break = "score_desc_column_asc"`. No tuned thresholds: the filter has none.

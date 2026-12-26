@@ -2,7 +2,7 @@
 
 Owner: **team, to be assigned.** Status: **outline only.** No text is written, and no citation is made from
 memory. Each item below is a topic to cover; sources are to be found, checked and cited by the owner
-(CLAUDE.md §0.1, §0.5: do not state what cannot be traced).
+(TEAM_RULES.md §0.1, §0.5: do not state what cannot be traced).
 
 ## Outline
 

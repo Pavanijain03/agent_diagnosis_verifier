@@ -30,7 +30,7 @@ What each system provides, from inspecting the real files (docs/data/STORE_SCHEM
 | RE3 | SS | yes | yes | **no** (files are header-only) |
 
 Sock Shop has no traces in either dataset, so its cases have no call edges, only `shared_host` edges from observed pod
-placement. No topology is added from outside the data (CLAUDE.md rule 0.4). RCAEval also publishes precomputed log
+placement. No topology is added from outside the data (TEAM_RULES.md rule 0.4). RCAEval also publishes precomputed log
 and trace series (`logts.csv`, `tracets_*.csv`) for RE2 only, and no trace series for Sock Shop. They are stored as
 published.
 
@@ -128,4 +128,4 @@ Pointer to section 7.1, which describes the threat model and how injected lines 
 [docs/data/README.md](../data/README.md) · [STORE_SCHEMA.md](../data/STORE_SCHEMA.md) ·
 [INGESTION_REPORT.md](../data/INGESTION_REPORT.md) · [DATA_SETUP.md](../data/DATA_SETUP.md) ·
 [POISONED_LOGS.md](../data/POISONED_LOGS.md) · [deviations.md](../eval/deviations.md) (D-6, D-7) ·
-[CLAUDE.md](../../CLAUDE.md) §4.
+[TEAM_RULES.md](../TEAM_RULES.md) §4.

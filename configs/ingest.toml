@@ -1,11 +1,11 @@
-# Data-layer settings (owner: Pavani). CLAUDE.md rule 0.3: no hidden numbers.
+# Data-layer settings (owner: Pavani). TEAM_RULES.md rule 0.3: no hidden numbers.
 # Every value states where it came from. "Pavani's choice" values are NOT in the plans:
 # the team should confirm or change them (changing them means rebuilding the store or splits).
 
 [split]
 # docs/PROJECT_PLAN.md task 1.2: "Generate dev/test split files (≈40/60, grouped)".
 dev_frac = 0.4
-# Fixed seed for reproducibility (CLAUDE.md rule 7.6). The value itself is Pavani's choice.
+# Fixed seed for reproducibility (TEAM_RULES.md rule 7.6). The value itself is Pavani's choice.
 seed = 20261104
 # docs/PROJECT_PLAN.md task 1.4: "Run the frontier sweep as agents on about 60 dev cases".
 sweep_n = 60

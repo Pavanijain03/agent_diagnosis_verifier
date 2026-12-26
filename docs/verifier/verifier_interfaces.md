@@ -251,7 +251,7 @@ Do not use `re2-tt-001` (Pavani's task 0.3 case): it later fell in the **test** 
 
 ## 5. Definitions from the plans
 
-Citations: **PP** = docs/PROJECT_PLAN.md, **TP** = docs/TEAM_PLAN.md, **CM** = CLAUDE.md. Quotes are
+Citations: **PP** = docs/PROJECT_PLAN.md, **TP** = docs/TEAM_PLAN.md, **CM** = TEAM_RULES.md. Quotes are
 verbatim. This is everything the plans say, and the plans say very little. See section 6.
 
 ### Checks
@@ -308,7 +308,7 @@ verbatim. This is everything the plans say, and the plans say very little. See s
 | Q8 | **Router mapping:** how per-check results combine into Accept / Reject / Not sure. When is a failed check "Reject" versus "Not sure" (missing evidence)? **Provisionally answered 2026-11-10 (Rohit, V5):** fail → reject; abstain with missing evidence → not_sure; not-applicable abstain neutral; else accept, needing ≥ 1 pass. Only reject is sent back. See [ROUTER.md](ROUTER.md). | Task 2.3 |
 | Q9 | **Retry count:** "capped at 2" = 2 retries (3 attempts), or 2 attempts in total? Adhi's schema doc assumes attempts 2–3 are retries. **Provisionally answered 2026-11-10 (Rohit, V5):** 2 retries = 3 attempts (`[router] max_retries = 2`). | Task 2.3 |
 | Q10 | **Risk–coverage curve for OpsPilot:** a three-way verdict gives one operating point, not a curve. What score orders OpsPilot's accepts (e.g. number of checks passed)? This also needs Sonika (metric definitions, task 0.7). **Answered 2026-11-09 (decision V3, HANDOFF_verifier.md):** `score` = number of checks with status `pass`; the harness orders by verdict (accept > not_sure > reject), then score, then `root_cause.confidence`. See VERDICT_RECORD.md. | PP §6 primary metric |
-| Q11 | **Thresholds:** tuned on dev at task 2.9. Every threshold goes in a `configs/verifier.toml` with its source, per CLAUDE.md rule 0.3. Confirm that file name. | Task 2.9 |
+| Q11 | **Thresholds:** tuned on dev at task 2.9. Every threshold goes in a `configs/verifier.toml` with its source, per TEAM_RULES.md rule 0.3. Confirm that file name. | Task 2.9 |
 
 Note on Q4(d): `splits/dev.csv` has 36 RE2-SS and 10 RE3-SS cases (46 of 144 dev cases), all
 without spans.
@@ -325,7 +325,7 @@ without spans.
 | I6 | **The alert gives the agent the injection time.** `alert_ts` = RCAEval inject time, at the entry service (Pavani's decision 2, team to confirm). Any timing check (Q2, Q3) compares against a known injection time, not an independently detected symptom onset. | Pavani / team |
 | I7 | **Resolved:** verdict-record schema v1.0.0 merged in PR #2 (2026-11-09), v1.1.0 in progress; see VERDICT_RECORD.md. *Original finding:* **Verdict-record schema v1 does not exist yet.** Task 0.4 lists it next to the diagnosis schema, and TP week 1 assigns the draft to Rohit. `schemas/` has only `diagnosis.v1.json` and Adhi's `judge_verdict.v1.json` (verdict enum `accept / reject / not_sure`). Sonika's harness needs it. | Rohit (next step) |
 | I8 | **Adhi's open request:** DIAGNOSIS_SCHEMA.md asks Rohit to confirm which diagnosis fields each check reads, and notes checks 1 and 3 are undefined. It can't be confirmed until Q1–Q6 are answered. | Rohit → Adhi |
-| I9 | **PROJECT_PLAN.md still lists OpenRCA 2.0** (§2 Should, §3 task 4.3, §5 Data). Decision D1 cut it, and CLAUDE.md is updated, but the plan isn't. Changing it needs team agreement. | Team |
+| I9 | **PROJECT_PLAN.md still lists OpenRCA 2.0** (§2 Should, §3 task 4.3, §5 Data). Decision D1 cut it, and TEAM_RULES.md is updated, but the plan isn't. Changing it needs team agreement. | Team |
 | I10 | **`services` includes an entity named `ts`** in `re2-tt-004`, alongside real services. It's not clear whether it is a service. The verifier treats `services` as the valid-service list. | Pavani |
 | I11 | **The plans don't define BARO itself or where it comes from** (see Q7). `simple_metrics` is marked "Used by BARO" in the store schema, but no BARO code exists. | Rohit |
 | I12 | **Fixed decoding is impossible for the Anthropic models** (`configs/agent.toml [decoding]`). Verdicts are deterministic, but the diagnoses they verify are not; replay must use stored diagnoses, not re-run the agent. | Rohit (task 2.4 design) |

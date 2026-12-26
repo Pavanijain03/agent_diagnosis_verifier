@@ -1,6 +1,6 @@
 """persistence_unit of the shared onset detector (task 2.2, check 5 strengthening; design note
 docs/verifier/CHECK5_STRENGTHEN.md section 4). Tiny HAND-WRITTEN series, not stand-ins for RCAEval data
-(CLAUDE.md rule 0.4); no store is read.
+(TEAM_RULES.md rule 0.4); no store is read.
 
 Every check's setting is unset in the committed configs (the key is absent; D5 value `unset`), which means
 the detector default "points", i.e. current behaviour, so nothing changes until task 2.9 chooses a unit."""

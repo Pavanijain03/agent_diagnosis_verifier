@@ -2,7 +2,7 @@
 
 Each test rebuilds real RCAEval dev cases from the raw zips into a temporary store and checks the result
 against the committed reference fingerprint (docs/data/store_fingerprint.json), so a build that drifts
-from the reference fails here, not only in `verify-store`. Real data only (CLAUDE.md rule 4, D1): no
+from the reference fails here, not only in `verify-store`. Real data only (TEAM_RULES.md rule 4, D1): no
 stand-in data is generated. Dev cases only (rule 7.1). Skipped when the zips or the store are absent
 (e.g. in CI), like the store-backed tests in test_ingest.py.
 """
